@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soru-Cevap - Yazılım Mimarileri</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif}</style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-2 group">
+          <div class="w-9 h-9 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/></svg>
+          </div>
+          <div class="hidden sm:block">
+            <h1 class="text-lg font-bold bg-gradient-to-r from-blue-700 to-indigo-700 bg-clip-text text-transparent leading-tight">Yazılım Mimarileri</h1>
+            <p class="text-[10px] text-slate-500 -mt-0.5">MAÜ - Bilgisayar Programcılığı</p>
+          </div>
+        </a>
+        <div class="flex items-center gap-1 sm:gap-2">
+          <a href="index.html" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">Ana Sayfa</a>
+          <a href="calisma.html" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">Çalışma</a>
+          <a href="soru-cevap.html" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium bg-blue-50 text-blue-700 shadow-sm">Soru-Cevap</a>
+          <a href="test.html" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">Test</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="mb-8">
+      <h1 class="text-3xl font-extrabold text-slate-900 mb-2">Soru-Cevap</h1>
+      <p class="text-slate-600">PDF kaynaklarındaki <span id="totalCount">47</span> soru ve detaylı cevapları</p>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-3 mb-6">
+      <div class="relative flex-1">
+        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input type="text" id="searchInput" placeholder="Soru veya cevap ara..." oninput="render()" class="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white" />
+      </div>
+      <div class="flex gap-2">
+        <button onclick="setFilter(null)" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-white filter-btn" data-week="all">Tümü</button>
+        <button onclick="setFilter(1)" class="px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 filter-btn" data-week="1">1. Hafta</button>
+        <button onclick="setFilter(2)" class="px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 filter-btn" data-week="2">2. Hafta</button>
+        <button onclick="setFilter(3)" class="px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 filter-btn" data-week="3">3. Hafta</button>
+        <button onclick="setFilter(4)" class="px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 filter-btn" data-week="4">4. Hafta</button>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-3 mb-6" id="stats"></div>
+    <div id="content"></div>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white/50 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+        <p>Mardin Artuklu Üniversitesi - Bilgisayar Programcılığı Bölümü</p>
+        <p>Yazılım Mimarileri - Öğr.Gör. Merve BABAOĞLU</p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+var qaData = [
+  {id:1,week:1,question:"Yazılım ile program arasındaki farklılığı belirtiniz.",answer:"Program, yazılımın sadece 'kod' bileşenidir. Yazılım ise; Mantık (Algoritma), Veri, Belge (Döküman), İnsan ve Program bileşenlerinin tümünü kapsar. Program yazılımın ana çıktısıdır ancak yazılım bunun çok ötesinde, planlama, analiz, tasarım, test ve bakım süreçlerini de içeren bütünsel bir yaklaşımdır."},
+  {id:2,week:1,question:"Yazılım ile donanım arasındaki farklılıkları belirtiniz.",answer:"1) Yazılım geliştirilir, donanım üretilir (seri üretim).\n2) Donanım bileşenleri dışarıdan temin edilebilir, yazılım parçaları için bu çoğu zaman mümkün değildir.\n3) Yazılım eskimez, donanımın ömrü vardır.\n4) Yazılım kopyalama hataya çözüm olmaz, donanım kopyalama hata toleransı sağlar.\n5) Yazılım en az donanım kadar önemlidir (örnek: diyaliz makineleri, telefon sistemleri)."},
+  {id:3,week:1,question:"Neden yazılım giderek pahalılaşırken, donanım ucuzlamaktadır?",answer:"Yazılım geliştirme süreci artan karmaşıklık, değişen gereksinimler ve uzman iş gücü ihtiyacı nedeniyle maliyetleri sürekli artırır. Her proje özgündür ve yeniden kullanılabilirlik çok düşüktür (%1-2). Donanım ise seri üretim, standardizasyon ve teknolojik gelişmeler sayesinde kütle üretimiyle maliyetleri düşürür. 'Yazılımımızı alırsanız donanımı ücretsiz' deyişi bu durumu doğrulamaktadır."},
+  {id:4,week:1,question:"Yazılım mühendisliği ile diğer mühendislik disiplinlerini karşılaştırınız.",answer:"Yazılım mühendisliği: sistemli, düzenli, ölçülebilir yaklaşımın yazılım geliştirme, işleme ve bakımında uygulanmasıdır. Diğer mühendisliklerden farkı:\n1) Yazılım soyuttur, somut bir ürün yoktur.\n2) Her proje benzersizdir.\n3) Değişiklik maliyeti diğer mühendisliklere göre daha düşüktür ama hata maliyeti yüksektir.\n4) Standartlaşma daha az gelişmiştir.\n5) Sürekli öğrenme ve adaptasyon gerektirir."},
+  {id:5,week:1,question:"Yazılım sınıflandırması için her bir sınıfa örnek veriniz.",answer:"İşlevine göre: Hesaplama (MATLAB), Veri İşleme (Bankacılık), Süreç Temelli (Gömülü sistemler), Kural Temelli (Robotik).\nZamana göre: Toplu/Batch (Maaş bordrosu), Çevrim-İçi (E-ticaret), Gerçek Zamanlı (Uçak kontrolü).\nBoyuta göre: Küçük (PC oyunları <2000 satır), Orta (BDE yazılımları), Büyük (Komuta kontrol), Çok Büyük (Hava tahmini >1M satır)."},
+  {id:6,week:1,question:"Yazılım mühendisi ile programcı arasındaki farklılığı belirtiniz.",answer:"Programcı: Kod yazar, teknik becerilere odaklanır.\nYazılım Mühendisi: Yazılım yaşam döngüsünün tüm aşamalarında (planlama, analiz, tasarım, gerçekleştirim, test, bakım) çalışır. Takım yönetir, gereksinim analizi yapar, mimari tasarım oluşturur, kalite güvencesinden sorumludur. Müşteri ile iletişim kurar, proje yönetimi becerilerine sahiptir."},
+  {id:7,week:1,question:"Yazılım Hatalarında Yayılma neyi ifade etmektedir?",answer:"Yazılım üretimindeki hataların yayılma özelliği, bir aşamada yapılan hatanın sonraki aşamalara sirayet etmesidir. Hata düzeltme maliyetleri ilerleyen aşamalarda katlanarak artar: Analiz=1x, Tasarım=5x, Kodlama=10x, Test=25x, Kabul Testi=50x, İşletim=100x. Bu nedenle hatalar erken aşamalarda tespit edilmelidir."},
+  {id:8,week:1,question:"Yazılım Maliyetinde hangi Sınıflandırma ağır basmaktadır?",answer:"Boyuta göre sınıflandırma (satır sayısına göre) maliyet kestiriminde en çok kullanılan yaklaşımdır. Proje büyüklüğü arttıkça maliyet üssel olarak artar. COCOMO modeli gibi maliyet kestirim modelleri temel olarak kod satır sayısını (KLOC) girdi olarak kullanır."},
+  {id:9,week:1,question:"İşlevlerine Göre Sınıflandırma da Kural Temelli'ye Örnek veriniz.",answer:"Kural temelli yazılımlar: Robotik, Yapay Zeka, Uzman Sistemler, Bulanık Mantık sistemleri. Bu sistemler önceden tanımlanmış kurallar seti kullanarak karar verir. Örnek: Tıbbi teşhis sistemleri, otomatik pilot sistemleri, akıllı ev kontrol sistemleri."},
+  {id:10,week:1,question:"Yazılım Kalitesini Tanımlayınız.",answer:"Yazılım kalitesi; üretim süreci boyunca ara ürünlere ilişkin kalite standartlarının geliştirilmesi ve geliştirme işlemlerinin bu standartlara uygunluğunun denetlenmesidir. Kalite etkinlikleri: maliyetleri düşürür, yönetimi kolaylaştırır, belgeleme ve standart sorunlarını giderir. Temel kalite özellikleri: Güvenirlik, Kullanılabilirlik, Bakılabilirlik, Taşınabilirlik, Esneklik, Sınanabilirlik."},
+  {id:11,week:2,question:"Yazılım yaşam döngüsünün temel adımlarını açıklayınız.",answer:"5 temel adım:\n1) Planlama: Kaynakların belirlenmesi, fizibilite, proje planı.\n2) Çözümleme (Analiz): Gereksinimlerin çıkarılması, UML diyagramları.\n3) Tasarım: Mantıksal tasarım ve Fiziksel tasarım.\n4) Gerçekleştirim: Kodlama, test etme, kurulum.\n5) Bakım: Hata giderme, yeni eklentiler, yazılımın tüm yaşamı boyunca sürer."},
+  {id:12,week:2,question:"Süreç modelleri ve belirtim yöntemlerinin önemini belirtiniz.",answer:"Süreç modelleri: Yazılım geliştirme yaşam döngüsü boyunca izlenmesi önerilen mühendislik süreçlerini tanımlar. Proje başarısı için kritiktir.\nBelirtim yöntemleri: Süreç akışı (Veri Akış Şemaları), Süreç tanımlama (Algoritma, Karar Tabloları), Veri tanımlama (ER Modeli, Veri Sözlüğü) yöntemleridir. Her ikisi de sistematik geliştirme için gereklidir."},
+  {id:13,week:2,question:"Süreç modelleri ile belirtim yöntemleri arasındaki farklılıkları belirtiniz.",answer:"Süreç modelleri: Yazılım yaşam döngüsündeki süreçlerin HANGİ DÜZEN ve SIRADA uygulanacağını tanımlar (Waterfall, Spiral, vb.).\nBelirtim yöntemleri: Bir çekirdek sürece ilişkin FONKSİYONLARI yerine getirmek amacıyla kullanılan yöntemlerdir (Veri akış şemaları, karar tabloları). Modeller 'ne zaman ve nasıl', yöntemler 'nasıl detaylandırılacağı' sorularını yanıtlar."},
+  {id:14,week:2,question:"Barok modelini tanımlayınız, yararlarını ve aksak yönlerini belirtiniz.",answer:"Barok Modeli: Yaşam döngüsü temel adımlarının doğrusal geliştirildiği, 70'li yıllardan itibaren kullanılan model.\nYararları: Basit, anlaşılır.\nAksak yönleri: Belgelemeyi ayrı bir süreç olarak ele alır, aşamalar arası geri dönüş tanımlı değildir, gereksinim değişikliklerine uyum sağlayamaz, test aşaması sonradır. Günümüzde kullanımı önerilmez."},
+  {id:15,week:2,question:"Çağlayan modelini tanımlayınız, yararlarını ve aksak yönlerini belirtiniz.",answer:"Çağlayan (Waterfall) Modeli: Yaşam döngüsü adımlarını baştan sona en az bir kez izler. Aşamaları: Gereksinim, Tasarım, Gerçekleştirim, Test, Bakım.\nYararları: Anlaşılır, yönetilebilir, belgelendirme vardır.\nAksak yönleri: Test sonda, geri dönmek maliyetli, gereksinim değişikliklerine kapalı, bir faz bitmeden diğerine geçilemez."},
+  {id:16,week:2,question:"Helezonik modeli tanımlayınız, ayırıcı özelliklerini belirtiniz. Yararlarını ve aksak yönlerini açıklayınız.",answer:"Helezonik (Spiral) Model: Risk analizi odaklı, spiral şeklinde iteratif model. Her döngüde: Planlama, Risk Analizi, Üretim, Kullanıcı Değerlendirmesi.\nAyırıcı özelliği: Risk analizi olgusu ön plandadır.\nYararları: Riskli kısımlar önce yapılır, kullanıcı erken görür.\nAksakları: Küçük projeler için pahalı, karmaşık, sonsuz döngü riski, çok dokümantasyon."},
+  {id:17,week:2,question:"V modeli kullanılarak geliştirilecek örnek bir proje tanımı yapınız.",answer:"Örnek: E-Ticaret sitesi.\nSol taraf: Gereksinim (kullanıcı kaydı, ürün arama, sepet, ödeme) → Mimari tasarım (web katmanı, iş katmanı, veri katmanı) → Detaylı tasarım → Kodlama.\nSağ taraf: Birim testi → Tümleştirme testi → Sistem testi (performans, güvenlik) → Kabul testi (müşteri onayı)."},
+  {id:18,week:2,question:"VP süreç modeli ile geliştirilecek bir projede uygulanabilecek üç prototipleme örneği veriniz.",answer:"1) Kullanıcı Arayüzü Prototipi: Ekran tasarımları, navigasyon akışı.\n2) Fonksiyonel Prototip: Temel işlevlerin çalışan basit versiyonu (örn: ürün ekleme/silme).\n3) Teknik Prototip: Performans kritik kısımların test edilmesi (örn: ödeme sistemi entegrasyonu)."},
+  {id:19,week:2,question:"Evrimsel Geliştirme süreç modelinde Konfigürasyon yönetimi ve değişiklik denetimi neden sorundur?",answer:"Evrimsel modelde sürekli yeni versiyonlar üretildiği için:\n1) Farklı versiyonların kaynak kodları, belgeleri ve test sonuçlarının takibi zordur.\n2) Değişikliklerin hangi versiyonda yapıldığının izlenmesi gereklidir.\n3) Ekip üyeleri farklı versiyonlar üzerinde çalışabilir, senkronizasyon zordur.\n4) Sistem yapısı sürekli değişiklikle bozulabilir.\n5) Geriye dönük uyumluluk sağlanmalıdır."},
+  {id:20,week:2,question:"Artımsal geliştirme süreç modelini tanımlayınız, yararlı ve aksak yönlerini belirtiniz.",answer:"Artırımsal Geliştirme: Çağlayan ve evrimsel model arası bir yaklaşım. Her sürüm bir öncekini kapsar (Divide and Conquer).\nYararları: En önemli gereksinimler önce, erken prototip davranışı, başarısız olma riski az.\nAksakları: Tüm sistemin önceden tanımlanması gerekir, artımların boyutu zor atanır, deneyimli personel gerekir."},
+  {id:21,week:3,question:"Birleşik süreç kavramı ve aşamaları nelerdir?",answer:"Birleşik Süreç (UP): Nesneye dayalı yazılım geliştirmek için yöntemlerin en iyi özelliklerinin tümleştirilmesiyle oluşan süreç.\n3 Temel özellik: Yinelemeli (iterative), Arttırmalı (incremental), Risk güdümlü (risk-driven).\n4 Faz: Başlangıç (Inception), Ayrıntılama (Elaboration), Yapılandırma (Construction), Geçiş (Transition)."},
+  {id:22,week:3,question:"Birleşik süreç fazları nelerdir?",answer:"1) Başlangıç (Inception): Proje kapsamı, hedefler, fizibilite.\n2) Ayrıntılama (Elaboration): Gereksinim analizi, mimari tasarım, risk analizi.\n3) Yapılandırma (Construction): Kodlama, birim testleri, entegrasyon.\n4) Geçiş (Transition): Beta test, kullanıcı eğitimi, canlıya alma, bakım."},
+  {id:23,week:3,question:"Çevik modeller alternatif modellere istinaden kaç yılında ortaya çıkmıştır?",answer:"Çevik (Agile) modeller, mevcut geleneksel modellere alternatif olarak 1990'lı yıllarda ortaya çıkmaya başlamıştır. 2001 yılında çevik yazılım geliştirme manifestosu yayınlanmıştır. 1950'lerdeki üretim alanında verimliliği artırmak için geliştirilen yalın yaklaşımların yazılım sektöründeki uzantısıdır."},
+  {id:24,week:3,question:"Çevik yazılımda nasıl bir gerçekleştirim vardır?",answer:"Çevik yaklaşımda değişime açık, uyarlanabilir bir gerçekleştirim vardır. 2-4 haftalık kısa iterasyonlar (sprint) halinde çalışılır. Her iterasyonda çalışan yazılım parçası teslim edilir. Müşteri sürece dahildir. Planlama sürekli güncellenir. Tahmin edilebilirlik azdır ama esneklik yüksektir. Yüz yüze iletişim önemlidir."},
+  {id:25,week:3,question:"Çevik yazılım süreç modelleri kaç aşamalıdır?",answer:"Ana çevik süreç modelleri: 1) Uçdeğer Programlama (XP), 2) Adaptif Yazılım Geliştirme (ASD), 3) Dinamik Sistem Geliştirme Metodu (DSDM), 4) Scrum, 5) Crystal, 6) Özellik Güdümlü Geliştirme (FDD), 7) Çevik Tümleşik Süreç (AUP), 8) Çevik Bilgi Metodu. Toplam 8 ana model vardır."},
+  {id:26,week:3,question:"Çevik Yazılım Geliştirme Manifestosunu neyi amaçlamaktadır?",answer:"2001'de 17 yazılım geliştirme uzmanının ortak çalışmasıyla yayınlanmıştır. Amaç: Farklı çevik yöntemlerin (XP, Scrum, FDD vb.) ortak değerler etrafında birleşmesini sağlamak.\n4 temel değer: Bireyler ve etkileşim > araçlar; Çalışan yazılım > belgeler; Müşteri işbirliği > sözleşme; Değişime uyum > plana takip."},
+  {id:27,week:3,question:"Uçdeğer Programlamanın 4 temel prensibini söyleyiniz?",answer:"XP'nin 4 temel prensibi:\n1) Basitlik (Simplicity): En basit çözümü seç.\n2) İletişim (Communication): Takım içi sürekli iletişim.\n3) Geri Bildirim (Feedback): Sürekli müşteri ve sistem geri bildirimi.\n4) Cesaret (Courage): Değişiklik yapma, yeniden düzenleme cesareti."},
+  {id:28,week:3,question:"Adaptive Yazılım Geliştirmenin temel aldığı modelleme kavramları nelerdir?",answer:"ASD (Jim Highsmith): Kurgu, İşbirliği ve Öğrenmeyi temel alır. Ayırıcı özellikleri: Göreve-dayalı planlama, Bileşene-dayalı odak, Zaman aralıkları kullanır, Riskleri açık şekilde göz önünde bulundurur, Gereksinim toplamada işbirliğini vurgular, Süreç boyunca 'öğrenme'yi vurgular."},
+  {id:29,week:3,question:"DSDM projesi kaç aşamadan oluşur bunlar nelerdir?",answer:"DSDM (Dynamic System Development Method) 7 aşamadan oluşur:\n1) Ön Proje\n2) Fizibilite Çalışması\n3) İş Çalışması\n4) Fonksiyonel Model Yineleme\n5) Tasarım & Yapı Yineleme\n6) Uygulama\n7) Proje Sonrası"},
+  {id:30,week:3,question:"Scrum nedir? Scrum modelini açıklayınız.",answer:"Scrum: Jeff Sutherland ve Ken Schwaber tarafından 1990'larda geliştirilen proje yönetimi odaklı çevik model. Yazılımı küçük birimlere (sprint, max 30 gün) bölerek yinelemeli geliştirir.\nDöngü: Product Backlog → Sprint Planning → Sprint Backlog → Daily Scrum (15 dk) → Sprint Review → Sprint Retrospective. Karmaşık ortamlarda küçük ekipler (<20) için uygundur."},
+  {id:31,week:3,question:"Scrum rolleri ne amaçla faaliyet göstermektedir? Bu rolleri söyleyiniz.",answer:"1) Ürün Sahibi (Product Owner): Ürün değerini maksimize eder, Backlog'u yönetir, öncelikleri belirler. Tek kişidir.\n2) Geliştirme Ekibi: Çok disiplinli, kendi kendini örgütleyen takım.\n3) Scrum Master: Scrum kurallarını uygular, engelleri kaldırır, takıma koçluk eder."},
+  {id:32,week:3,question:"FDD Süreci aşamaları nelerdir?",answer:"FDD (Feature-Driven Development) 5 basamaktan oluşur:\n1) Genel sistem modelinin geliştirilmesi\n2) Özellik listesinin oluşturulması\n3) Özellik güdümlü planlama\n4) Özellik güdümlü tasarım\n5) Özellik güdümlü geliştirme\nHer basamak için çıkış şartları tanımlanır."},
+  {id:33,week:3,question:"IEEE/EIA 12207 ne anlama gelmektedir?",answer:"IEEE/EIA 12207: Bilgi Teknolojileri - Yazılım Yaşam Döngüsü Süreçleri için uluslararası standart. Bir yazılım sisteminin tüm yaşam döngüsünü (kavramsal fikirden emekliliğe) kapsar.\n3 süreç kategorisi: Birincil (Acquire, Supply, Develop, Operate, Maintain), Destekleyici (QA, CM, Review, V&V), Kurumsal (Yönetim, Geliştirim, Eğitim)."},
+  {id:34,week:4,question:"Kaç çeşit proje kaynağı mevcuttur?",answer:"3 çeşit proje kaynağı vardır:\n1) İnsan Kaynakları: Proje yöneticisi, yazılım lideri, programcı, tasarımcı, test uzmanı vb.\n2) Donanım Kaynakları: Ana bilgisayarlar, sunucular, PC'ler, LAN/WAN altyapısı.\n3) Yazılım Kaynakları (CASE Araçları): İş sistemleri planlama, proje yönetimi, analiz/tasarım, programlama, test, prototipleme, bakım ve destek araçları."},
+  {id:35,week:4,question:"Maliyet kestirimi nedir ve ne için yapılmaktadır?",answer:"Maliyet kestirimi: Bir bilgi sistemi veya yazılım için gerekebilecek iş gücü ve zaman maliyetlerinin üretimden önce belirlenmesidir. Amaçları: Gecikmeleri önlemek, geliştirme sürecini kolaylaştırmak, etkin kaynak kullanımı sağlamak, iş zaman planını gerçekleştirmek, ürünü sağlıklı fiyatlandırmak, zamanında ve bütçe içinde bitirmek."},
+  {id:36,week:4,question:"Proje sınıfları nelerdir?",answer:"COCOMO'ya göre 3 proje sınıfı:\n1) Ayrık (Organic): Küçük boyut, deneyimli personel, esnek kurallar. Örn: İK yönetim sistemi.\n2) Yarı Gömülü (Semi-detached): Orta karmaşıklık.\n3) Gömülü (Embedded): Donanım sürmeyi hedefler, sıkı kısıtlar, yüksek karmaşıklık. Örn: Pilotsuz uçak yazılımı."},
+  {id:37,week:4,question:"COCOMO nedir?",answer:"COCOMO (Constructive Cost Model): Barry Boehm tarafından 1981'de geliştirilen mikro maliyet kestirim modeli. Temel girdisi KLOC (bin satır kod).\nFormüller: İş Gücü K = a×S^b, Zaman T = c×K^d.\n3 model: Temel (hızlı kestirim), Ara (15 maliyet etmeni), Ayrıntı (aşama bazlı, modül/altsistem/sistem düzeyi)."},
+  {id:38,week:4,question:"Yazılımda Sistem çözümlemesi aşamasını açıklayınız.",answer:"Sistem çözümlemesi üretim sürecinin başlangıcıdır. Mevcut sistemin nasıl çalıştığını araştırır. Temel hedef gereksinimlerin saptanmasıdır.\nYöntemler: Veri modelleme (ER diyagramları, Veri Sözlüğü) ve Süreç modelleme (Veri Akış Diyagramları, Süreç Tanımlama Dili) olmak üzere ikiye ayrılır."},
+  {id:39,week:4,question:"Gereksinim nedir ve ne amaçla yapılmaktadır?",answer:"Gereksinim: Sistemin amaçlarını yerine getirme yeteneği olan bir özellik veya belirtim. Nasıl yerine getirileceği ile değil, ne olduğu ile ilgilidir.\n3 amaca hizmet eder:\n1) Geliştiricilerin müşterinin istediği gibi çalışmasını anlamasını sağlar.\n2) Sonuç sistemin özelliklerini söyler.\n3) Test ekibine kullanıcıyı ikna edecek kanıtları göstermesini söyler."},
+  {id:40,week:4,question:"Kaç çeşit gereksinim türü vardır? Bunları açıklayınız.",answer:"9 gereksinim türü vardır:\n1) Fiziksel Çevre, 2) Ara yüzler, 3) Kullanıcı ve İnsan etmeni, 4) İşlevsellik, 5) Belgeleme, 6) Veri, 7) Kaynaklar, 8) Güvenlik, 9) Kalite Güvencesi."},
+  {id:41,week:4,question:"Gereksinim çözümleme aşamasında yapılan incelemeleri söyleyiniz.",answer:"İki temel inceleme:\n1) Mevcut Sistemin İncelenmesi: Girdi, işlev ve çıktı analizi. Kanun, yönerge ve yönetmenlikler incelenir. Form, defter ve yazışma örnekleri toplanır.\n2) Önerilen Sistemin Modellenmesi: İşlevsel yapı, veri yapısı ve kullanıcı ara yüzü oluşturulur. Mantıksal model (teknik personele yönelik) hazırlanır."},
+  {id:42,week:4,question:"Gereksinim verisi toplarken hangi yöntemlere başvurulur?",answer:"3 ana yöntem:\n1) Sorma Yöntemi: Karşılıklı görüşme (Piramit, Koni, Elmas tarzları) ve Anket.\n2) Psikolojik Türetme Teknikleri: Belirsiz ortamlarda, 'üçleme' tekniği, algılama haritaları.\n3) İstatistiksel Teknikler: Veri yoğun ortamlarda, örnekleme yöntemi, PIRA modeli."},
+  {id:43,week:4,question:"Veri modelleme yöntemlerinden Nesne-İlişki şemasını açıklayınız.",answer:"ER (Entity-Relationship) şemaları veri yapısını en soyut düzeyde tanımlar. Geliştirilecek sistemin ana veri nesnelerini (varlıklar) ve aralarındaki ilişkileri belirtir.\n3 temel özellik: 1) Varlık adı, 2) Özellikleri (nitelikleri), 3) Diğer varlıklara referansı (anahtar/belirteç). CASE araçları otomatik olarak VT tablo yapılarına dönüştürür."},
+  {id:44,week:4,question:"Veri modelleme yöntemlerinden Veri sözlüğü ne anlama gelmektedir?",answer:"Veri Sözlüğü: Nesne-İlişki şemalarında belirtilen nesne özelliklerinin ayrıntılı tanımlarını içeren yapı. Her veri öğesi için: Veri Adı, Eş-adı, Nerede/nasıl kullanıldığı, İçerik tanımı gibi bilgiler içerir."},
+  {id:45,week:4,question:"Süreç modelleme yöntemleri nelerdir?",answer:"Süreç/İşlem modelleme yöntemleri, geliştirilecek sistemin süreçlerini ve bu süreçler arasındaki ilişkileri tanımlamak için kullanılır. İki temel yöntem:\n1) Veri Akış Diyagramları (VAD/DFD): Görsel sembollerle süreçleri ve veri akışını gösterir.\n2) Süreç Tanımlama Dili (PDL): Düz Metin, Şablon, Yapısal İngilizce/Pseudocode."},
+  {id:46,week:4,question:"VAD ne anlama gelmektedir?",answer:"VAD (Veri Akış Diyagramı) / DFD (Data Flow Diagram): Yapısal sistem geliştirme metodolojilerinde kullanılan tek veri modelleme yöntemidir. 'Yukarıdan Aşağıya' yaklaşımla oluşturulur.\n4 temel sembol: Süreç (çember), Veri Kaynağı (dikdörtgen), Veri Deposu (açık dikdörtgen), Veri Akışı (ok)."},
+  {id:47,week:4,question:"Kaç çeşit VAD diyagramı mevcuttur? Açıklayınız.",answer:"3 çeşit VAD diyagramı vardır:\n1) Kapsam Diyagramı (Context): Sistemin dışsal ilişkilerini gösterir, tek çember.\n2) Genel Bakış Diyagramı (Level 0): Ana işlevler, veri kaynakları, depolar.\n3) Ayrıntı Diyagramı: Genel bakış diyagramının daha detaylı ayrıştırılmış hali (Level 1, 2...)."}
+];
+
+var weekLabels = {1:'1. Hafta - Giriş',2:'2. Hafta - Yaşam Döngüsü',3:'3. Hafta - Çevik Modeller',4:'4. Hafta - Planlama'};
+var weekColors = {1:{bg:'bg-blue-50',text:'text-blue-700',border:'border-blue-200',badge:'bg-blue-100 text-blue-700'},2:{bg:'bg-purple-50',text:'text-purple-700',border:'border-purple-200',badge:'bg-purple-100 text-purple-700'},3:{bg:'bg-emerald-50',text:'text-emerald-700',border:'border-emerald-200',badge:'bg-emerald-100 text-emerald-700'},4:{bg:'bg-orange-50',text:'text-orange-700',border:'border-orange-200',badge:'bg-orange-100 text-orange-700'}};
+
+var weekFilter = null;
+var expandedId = null;
+
+function setFilter(w) {
+  weekFilter = w === weekFilter ? null : w;
+  expandedId = null;
+  var btns = document.querySelectorAll('.filter-btn');
+  btns.forEach(function(b) {
+    if ((w === null && b.dataset.week === 'all') || (w !== null && b.dataset.week == w)) {
+      if (w === null) b.className = 'px-4 py-2 rounded-xl text-sm font-medium bg-slate-900 text-white filter-btn';
+      else b.className = 'px-4 py-2 rounded-xl text-sm font-medium ' + weekColors[w].badge + ' filter-btn';
+    } else {
+      b.className = 'px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 filter-btn';
+    }
+  });
+  render();
+}
+
+function toggleQA(id) { expandedId = expandedId === id ? null : id; render(); }
+
+function render() {
+  var search = document.getElementById('searchInput').value.toLowerCase();
+  var filtered = qaData.filter(function(q) {
+    var m = search === '' || q.question.toLowerCase().indexOf(search) > -1 || q.answer.toLowerCase().indexOf(search) > -1;
+    var wm = weekFilter === null || q.week === weekFilter;
+    return m && wm;
+  });
+
+  var grouped = {};
+  filtered.forEach(function(q) { if (!grouped[q.week]) grouped[q.week] = []; grouped[q.week].push(q); });
+
+  // Stats
+  var statsHtml = '';
+  [1,2,3,4].forEach(function(w) {
+    var count = qaData.filter(function(q) {return q.week === w;}).length;
+    statsHtml += '<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium ' + weekColors[w].badge + '">';
+    statsHtml += '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253"/></svg>';
+    statsHtml += weekLabels[w] + ': ' + count + ' soru</div>';
+  });
+  document.getElementById('stats').innerHTML = statsHtml;
+
+  document.getElementById('totalCount').textContent = qaData.length;
+
+  var html = '';
+  var weeks = Object.keys(grouped).sort(function(a,b){return Number(a)-Number(b)});
+  weeks.forEach(function(wk) {
+    var w = Number(wk);
+    var questions = grouped[w];
+    var c = weekColors[w];
+    html += '<div class="mb-6"><div class="flex items-center gap-2 mb-3 px-4 py-2 ' + c.bg + ' rounded-lg border ' + c.border + '">';
+    html += '<svg class="w-4 h-4 ' + c.text + '" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+    html += '<h2 class="font-bold ' + c.text + '">' + weekLabels[w] + '</h2>';
+    html += '<span class="text-xs px-2 py-0.5 rounded-full ' + c.badge + '">' + questions.length + ' soru</span></div><div class="space-y-2">';
+
+    questions.forEach(function(qa, idx) {
+      var isExp = expandedId === qa.id;
+      var ch = isExp ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>' : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>';
+      html += '<div class="border border-slate-200 rounded-xl overflow-hidden bg-white hover:shadow-sm transition-shadow">';
+      html += '<button onclick="toggleQA('+qa.id+')" class="w-full flex items-start gap-3 p-4 text-left hover:bg-slate-50 transition-colors">';
+      html += '<span class="flex-shrink-0 w-7 h-7 rounded-lg ' + c.bg + ' ' + c.text + ' flex items-center justify-center text-xs font-bold">' + (idx+1) + '</span>';
+      html += '<span class="flex-1 font-medium text-slate-800 text-sm leading-relaxed">' + qa.question + '</span>';
+      html += '<svg class="w-4 h-4 text-slate-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">' + ch + '</svg></button>';
+      if (isExp) {
+        html += '<div class="px-4 pb-4 ml-10"><div class="p-4 rounded-xl ' + c.bg + ' border ' + c.border + '">';
+        html += '<div class="flex items-center gap-2 mb-2"><span class="text-xs font-bold ' + c.text + ' uppercase tracking-wider">Cevap</span></div>';
+        html += '<p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">' + qa.answer + '</p></div></div>';
+      }
+      html += '</div>';
+    });
+    html += '</div></div>';
+  });
+
+  if (filtered.length === 0) {
+    html += '<div class="text-center py-16"><svg class="w-12 h-12 text-slate-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>';
+    html += '<p class="text-slate-500 font-medium">Arama kriterlerine uygun soru bulunamadı.</p>';
+    html += '<button onclick="document.getElementById(\'searchInput\').value=\'\';setFilter(null);" class="mt-2 text-blue-600 text-sm font-medium hover:underline">Filtreleri temizle</button></div>';
+  }
+  document.getElementById('content').innerHTML = html;
+}
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test - Yazılım Mimarileri</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+    .test-enter{animation:fadeIn 0.3s ease-out}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-2 group">
+          <div class="w-9 h-9 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/></svg>
+          </div>
+          <div class="hidden sm:block">
+            <h1 class="text-lg font-bold bg-gradient-to-r from-blue-700 to-indigo-700 bg-clip-text text-transparent leading-tight">Yazılım Mimarileri</h1>
+            <p class="text-[10px] text-slate-500 -mt-0.5">MAÜ - Bilgisayar Programcılığı</p>
+          </div>
+        </a>
+        <div class="flex items-center gap-1 sm:gap-2">
+          <a href="index.html" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">Ana Sayfa</a>
+          <a href="calisma.html" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">Çalışma</a>
+          <a href="soru-cevap.html" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">Soru-Cevap</a>
+          <a href="test.html" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium bg-blue-50 text-blue-700 shadow-sm">Test</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div id="app"></div>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white/50 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+        <p>Mardin Artuklu Üniversitesi - Bilgisayar Programcılığı Bölümü</p>
+        <p>Yazılım Mimarileri - Öğr.Gör. Merve BABAOĞLU</p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+var allQuestions = [
+  {id:1,week:1,question:"Yazılımın en temel bileşeni aşağıdakilerden hangisidir?",options:["Veri","Mantık (Algoritma)","Belge","Program"],correctAnswer:1,explanation:"Mantık (Algoritma), bilginin yapısını incelerken kesin sonuca ulaşmak için doğru ile yanlış arasındaki akıl yürütme ayrımı yapar. Bilgisayarlaştırılmak istenen işin mevcut mantığı yazılıma yansıtılmak durumundadır ve bu nedenle yazılımın en önemli bileşenlerinden biridir."},
+  {id:2,week:1,question:"Yazılım ile donanım arasındaki temel fark nedir?",options:["Yazılım üretilir, donanım geliştirilir","Yazılım geliştirilir, donanım üretilir","İkisi de aynı süreçle üretilir","İkisi de fabrikada seri üretimle yapılır"],correctAnswer:1,explanation:"Yazılım geliştirilir (development), donanım ise fabrika ortamında seri üretilir (manufacturing). Bu temel fark, yazılımın soyut ve benzersiz doğasını, donanımın ise somut ve seri üretilebilir doğasını yansıtır."},
+  {id:3,week:1,question:"Yazılım hatasının test aşamasında düzeltilme maliyeti, analiz aşamasına göre kaç katıdır?",options:["5 kat","10 kat","25 kat","50 kat"],correctAnswer:2,explanation:"Hata düzeltme maliyetleri: Analiz=1x, Tasarım=5x, Kodlama=10x, Test=25x, Kabul Testi=50x, İşletim=100x. Test aşaması 25 kat daha maliyetlidir."},
+  {id:4,week:1,question:"Yeniden kullanılabilir yazılım oranı günümüzde yaklaşık kaçtır?",options:["%10-20","%50-60","%1-2","%80-90"],correctAnswer:2,explanation:"Günümüzde yeniden kullanılabilir yazılım oranı sadece %1-2 civarındadır. Donanım bileşenleri dışarıdan temin edilebilirken, yazılım parçaları için bu çoğu zaman mümkün değildir."},
+  {id:5,week:1,question:"Yazılımın eskimesi ne anlama gelir?",options:["Donanım gibi fiziksel olarak yıpranması","Yeni ihtiyaçları karşılayamaması/teknolojinin eskimesi","Kod satırlarının silinmesi","Bilgisayarın çalışmaması"],correctAnswer:1,explanation:"Yazılımın eskimesi, ortaya çıkabilecek yeni ihtiyaçları karşılayamaması veya kullandığı teknolojinin eskimesi olarak tanımlanabilir."},
+  {id:6,week:1,question:"Robotik ve Yapay Zeka yazılımları hangi sınıflandırmaya girer?",options:["Veri İşleme","Süreç Temelli","Kural Temelli","Hesaplama Mühendislik"],correctAnswer:2,explanation:"Kural Temelli yazılımlar: Robotik, Yapay Zeka, Uzman Sistemler. Bu sistemler önceden tanımlanmış kurallar seti kullanarak karar verir."},
+  {id:7,week:1,question:"Yazılım kalitesinin temel amacı nedir?",options:["Kodu hızlı yazmak","Maliyetleri düşürmek, yönetimi kolaylaştırmak, belgeleme sorunlarını gidermek","Sadece hata bulmak","Daha fazla programcı çalıştırmak"],correctAnswer:1,explanation:"Yazılım kalite sağlama etkinlikleriyle; yazılım maliyetleri düşürülür, yazılım üretiminin yönetimi kolaylaşır, belgeleme ve standart sorunları giderilir."},
+  {id:8,week:1,question:"Büyük ölçekli yazılım (100.000 < SS < 1 Milyon) örneği hangisidir?",options:["PC Oyunları","Öğrenci Projeleri","Komuta Kontrol Sistemleri","CAD Yazılımları"],correctAnswer:2,explanation:"Büyük yazılımlar (100.000 - 1 Milyon satır): Komuta Kontrol Sistemleri. PC Oyunları ve Öğrenci Projeleri küçük, CAD ve BDE yazılımları orta boyuttadır."},
+  {id:9,week:2,question:"Yazılım yaşam döngüsünün ilk adımı hangisidir?",options:["Tasarım","Planlama","Kodlama","Test"],correctAnswer:1,explanation:"Yazılım yaşam döngüsü temel adımları: Planlama → Çözümleme → Tasarım → Gerçekleştirim → Bakım. Planlama ilk adımdır."},
+  {id:10,week:2,question:"Çağlayan (Waterfall) modelinde bir sonraki aşamaya ne zaman geçilir?",options:["İstediğimiz zaman","Önceki aşama tamamlanmadan","Önceki aşama tamamlandıktan sonra","Her aşama aynı anda"],correctAnswer:2,explanation:"Çağlayan modelinde bir sonraki aşama, önceki aşama tamamlanmadan başlayamaz. Bu özelliği dezavantajlarından biridir."},
+  {id:11,week:2,question:"V Modeli'nde sol taraf neyi temsil eder?",options:["Sınama (Test)","Üretim (Development)","Bakım","Planlama"],correctAnswer:1,explanation:"V Modeli'nde sol taraf üretim (Gereksinim → Tasarım → Kodlama), sağ taraf sınama (Birim Test → Tümleştirme Testi → Sistem Testi → Kabul Testi) işlemleridir."},
+  {id:12,week:2,question:"Helezonik (Spiral) modelin ayırıcı özelliği nedir?",options:["Doğrusal aşamalar","Risk analizi","Hiç belgeleme yok","Tek döngü"],correctAnswer:1,explanation:"Helezonik modelin en önemli ayırıcı özelliği risk analizidir. Her döngüde planlama, risk analizi, üretim ve kullanıcı değerlendirmesi yapılır."},
+  {id:13,week:2,question:"Prototipleme modelinde prototip ne amaçla yapılır?",options:["Son ürün yerine geçmek","Gereksinimleri netleştirmek ve kullanıcıdan geri bildirim almak","Dokümantasyon yerine kullanmak","Kodu hızlı yazmak"],correctAnswer:1,explanation:"Prototipleme: Gereksinim tanımlama fazında hızlıca yapılan kısmi gerçekleştirme. Gereksinimler netleştikçe prototip düzeltilir. Amaç gereksinimleri doğrulamaktır."},
+  {id:14,week:2,question:"Evrimsel geliştirme modelinde 'Keşifçi geliştirme' neyi hedefler?",options:["Hızlı satış yapmak","Müşteri ile çalışıp son sistemi teslim etmek","Hiç doküman oluşturmamak","Büyük ekiplerle çalışmak"],correctAnswer:1,explanation:"Keşifçi geliştirme (Exploratory): Müşteri gereksinimlerini incelemek için müşteri ile çalışıp son sistemi teslim etmek."},
+  {id:15,week:2,question:"Artırımsal geliştirme modelinin temel yaklaşımı nedir?",options:["Böl ve Yönet (Divide and Conquer)","Tek seferde tüm sistemi yap","Hiç planlama yapma","Sadece büyük ekiplerle çalış"],correctAnswer:0,explanation:"Artırımsal model 'Böl ve Yönet (Divide and Conquer)' yaklaşımıdır. Her sürüm bir öncekini kapsar, giderek artan işlev içerir."},
+  {id:16,week:2,question:"Süreç modelleri neyi tanımlar?",options:["Hangi programlama dilini kullanacağımızı","Yaşam döngüsü süreçlerinin hangi düzen ve sırada uygulanacağını","Sadece test aşamasını","Hangi veritabanını seçeceğimizi"],correctAnswer:1,explanation:"Süreç modelleri, yazılım yaşam döngüsünde belirtilen süreçlerin geliştirme aşamasında hangi düzen ya da sırada, nasıl uygulanacağını tanımlar."},
+  {id:17,week:3,question:"Çevik (Agile) Manifesto'ya göre hangisi daha önemlidir?",options:["Detaylı belgeler > Çalışan yazılım","Sözleşme kuralları > Müşteri işbirliği","Çalışan yazılım > Detaylı belgeler","Mevcut plan > Değişikliğe uyum"],correctAnswer:2,explanation:"Çevik Manifesto: Çalışan yazılım detaylı belgelerden; müşteri ile işbirliği sözleşme kurallarından; değişikliğe uyum mevcut plandan daha önemlidir."},
+  {id:18,week:3,question:"Birleşik Süreç (UP) kaç fazdan oluşur?",options:["2","3","4","5"],correctAnswer:2,explanation:"Birleşik Süreç 4 fazdan oluşur: Başlangıç (Inception), Ayrıntılama (Elaboration), Yapılandırma (Construction), Geçiş (Transition)."},
+  {id:19,week:3,question:"Scrum'da bir sprint ne kadar sürmelidir?",options:["En fazla 30 gün","En az 3 ay","Tam 1 yıl","Sonsuz"],correctAnswer:0,explanation:"Scrum'da sprint'ler en fazla 30 gün sürer. İdeal süre 2-4 haftadır. Tüm sprint'lerin aynı süreli olması önerilir."},
+  {id:20,week:3,question:"XP'de eşli programlama (pair programming) ne anlama gelir?",options:["İki kişi aynı bilgisayarda çalışır","Herkes tek başına çalışır","Sadece yönetici kod yazar","Hiç kimse kod yazmaz"],correctAnswer:0,explanation:"Eşli programlamada iki programcı aynı bilgisayarda birlikte çalışır. Biri kod yazar (driver), diğeri gözden geçirir (navigator)."},
+  {id:21,week:3,question:"Scrum'da Product Backlog nedir?",options:["Tamamlanan işler listesi","Tüm gereksinimlerin öncelik sırasına göre listesi","Hata raporları","Sadece test görevleri"],correctAnswer:1,explanation:"Product Backlog: Projedeki tüm gereksinimlerin, özelliklerin ve görevlerin öncelik sırasına göre düzenlenmiş listesidir. Product Owner tarafından yönetilir."},
+  {id:22,week:3,question:"FDD'de bir özellik eklenmeden önce ne yapılır?",options:["Hiçbir şey yapılmaz","Detaylı tasarım çalışması yapılır","Sadece kod yazılır","Sadece test edilir"],correctAnswer:1,explanation:"FDD'de sisteme yeni bir özellik kazandırılmadan önce, detaylı bir tasarım çalışması yapılarak bu özelliği kapsayan mimari yapı oluşturulur."},
+  {id:23,week:3,question:"IEEE/EIA 12207 standardı neyi tanımlar?",options:["Sadece test süreçlerini","Yazılım yaşam döngüsü süreçlerini","Sadece programlama dillerini","Sadece veritabanlarını"],correctAnswer:1,explanation:"IEEE/EIA 12207: Bilgi Teknolojileri-Yazılım Yaşam Döngüsü Süreçleri için Standard. Bir yazılım sisteminin tüm yaşam döngüsünü kapsar."},
+  {id:24,week:3,question:"Scrum Master'ın görevi nedir?",options:["Kod yazmak","Scrum kurallarını uygulamak ve engelleri kaldırmak","Sadece toplantı düzenlemek","Maaş ödemek"],correctAnswer:1,explanation:"Scrum Master: Scrum kurallarını uygular, takıma koçluk eder, geliştirme ekibinin ilerlemesine engel olan şeyleri ortadan kaldırır."},
+  {id:25,week:4,question:"Proje kaynakları kaç kategoride incelenir?",options:["2","3","4","5"],correctAnswer:1,explanation:"Proje kaynakları 3 kategoride incelenir: İnsan Kaynakları, Donanım Kaynakları ve Yazılım Kaynakları (CASE Araçları)."},
+  {id:26,week:4,question:"COCOMO modelini kim geliştirmiştir?",options:["Kent Beck","Barry Boehm","Jeff Sutherland","Winston Royce"],correctAnswer:1,explanation:"COCOMO (Constructive Cost Model) 1981'de Barry Boehm tarafından geliştirilmiştir. Mikro maliyet kestirim modelidir."},
+  {id:27,week:4,question:"İşlev Noktaları yönteminde formül nedir?",options:["İN = AİN + TKF","İN = AİN × (0,65 + 0,01 × TKF)","İN = AİN / TKF","İN = AİN - 0,65"],correctAnswer:1,explanation:"İşlev Noktası formülü: İN = AİN × (0,65 + 0,01 × TKF). AİN=Ayarlanmamış İşlev Noktası, TKF=Teknik Karmaşıklık Faktörü."},
+  {id:28,week:4,question:"Gereksinim nedir?",options:["Sistemin nasıl yapılacağı","Sistemin amaçlarını yerine getirme yeteneği olan özellik","Kullanılan programlama dili","Bilgisayar markası"],correctAnswer:1,explanation:"Gereksinim: Sistemin amaçlarını yerine getirme yeteneği olan bir özellik veya belirtim. NASIL ile değil, NE olduğu ile ilgilidir."},
+  {id:29,week:4,question:"Kaç çeşit gereksinim türü vardır?",options:["5","7","9","12"],correctAnswer:2,explanation:"9 gereksinim türü vardır: Fiziksel Çevre, Ara yüzler, Kullanıcı/İnsan, İşlevsellik, Belgeleme, Veri, Kaynaklar, Güvenlik, Kalite Güvencesi."},
+  {id:30,week:4,question:"VAD'de süreç ne sembolü ile gösterilir?",options:["Dikdörtgen","Çember","Açık dikdörtgen","Ok"],correctAnswer:1,explanation:"VAD'de 4 temel sembol: Süreç (çember/daire), Veri Kaynağı (dikdörtgen), Veri Deposu (açık dikdörtgen), Veri Akışı (ok)."},
+  {id:31,week:4,question:"Sistem çözümleme hangi yöntemleri kullanır?",options:["Sadece veri modelleme","Sadece süreç modelleme","Veri modelleme ve süreç modelleme","Sadece test"],correctAnswer:2,explanation:"Sistem çözümleme yöntemleri: Veri modelleme (ER diyagramları, Veri Sözlüğü) ve Süreç modelleme (VAD, PDL) olmak üzere ikiye ayrılır."},
+  {id:32,week:4,question:"Karşılıklı görüşmede sorular nasıl sorulmalıdır?",options:["Rastgele","Yapısal bir biçimde","Sadece açık uçlu","Sadece kapalı uçlu"],correctAnswer:1,explanation:"Karşılıklı görüşmede sorular dağınık olarak değil, yapısal bir biçimde sorulmalıdır. Piramit, Koni ve Elmas tarzları kullanılır."},
+  {id:33,week:4,question:"COCOMO Temel Modelinde Ayrık proje için İş Gücü formülü nedir?",options:["K=3.6×S^1.20","K=2.4×S^1.05","K=3.0×S^1.12","K=3.2×S^1.05"],correctAnswer:1,explanation:"Temel Model: Ayrık: K=2.4×S^1.05, Yarı Gömülü: K=3.0×S^1.12, Gömülü: K=3.6×S^1.20. Ara Model: Ayrık: K=3.2×S^1.05."}
+];
+
+var weekLabels = {0:"Tüm Haftalar",1:"1. Hafta - Yazılım Mühendisliğine Giriş",2:"2. Hafta - Yaşam Döngüsü ve Süreç Modelleri",3:"3. Hafta - Birleşik Süreç ve Çevik Modeller",4:"4. Hafta - Planlama ve Sistem Çözümleme"};
+
+var state = 'setup'; // setup, active, finished
+var selectedWeek = 0;
+var questions = [];
+var currentIndex = 0;
+var selectedAnswer = null;
+var showExplanation = false;
+var answers = {};
+
+function shuffle(arr) { var a = arr.slice(); for (var i = a.length-1; i>0; i--) { var j = Math.floor(Math.random()*(i+1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+function startTest() {
+  var qs = selectedWeek === 0 ? allQuestions.slice() : allQuestions.filter(function(q){return q.week === selectedWeek;});
+  questions = shuffle(qs);
+  currentIndex = 0;
+  selectedAnswer = null;
+  showExplanation = false;
+  answers = {};
+  state = 'active';
+  render();
+}
+
+function handleAnswer(idx) {
+  if (selectedAnswer !== null) return;
+  var q = questions[currentIndex];
+  var correct = idx === q.correctAnswer;
+  selectedAnswer = idx;
+  showExplanation = true;
+  answers[q.id] = {selected:idx, correct:correct};
+  render();
+}
+
+function handleNext() {
+  if (currentIndex < questions.length - 1) { currentIndex++; selectedAnswer = null; showExplanation = false; }
+  else { state = 'finished'; }
+  render();
+}
+
+function resetTest() { state = 'setup'; selectedWeek = 0; questions = []; currentIndex = 0; selectedAnswer = null; showExplanation = false; answers = {}; render(); }
+
+function getGrade(pct) {
+  if (pct >= 90) return {label:'Mükemmel!',color:'text-emerald-600',bg:'bg-emerald-50',stroke:'#10b981'};
+  if (pct >= 70) return {label:'Çok İyi!',color:'text-blue-600',bg:'bg-blue-50',stroke:'#3b82f6'};
+  if (pct >= 50) return {label:'İyi',color:'text-amber-600',bg:'bg-amber-50',stroke:'#f59e0b'};
+  return {label:'Tekrar Çalışmalısın',color:'text-red-600',bg:'bg-red-50',stroke:'#ef4444'};
+}
+
+function render() {
+  var app = document.getElementById('app');
+  var h = '';
+
+  if (state === 'setup') {
+    h += '<div class="max-w-2xl mx-auto"><div class="text-center mb-8">';
+    h += '<div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-amber-500 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg"><svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>';
+    h += '<h1 class="text-3xl font-extrabold text-slate-900 mb-2">Test Sayfası</h1><p class="text-slate-600">Kendini değerlendirmek için test başlat. İstersen tüm haftalardan veya sadece bir haftadan soru seçebilirsin.</p></div>';
+    h += '<div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm"><h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2">Hafta Seçimi</h3><div class="space-y-2">';
+    [0,1,2,3,4].forEach(function(w) {
+      var count = w === 0 ? allQuestions.length : allQuestions.filter(function(q){return q.week===w;}).length;
+      h += '<button onclick="selectedWeek='+w+';render()" class="w-full flex items-center justify-between p-4 rounded-xl border-2 transition-all text-left ';
+      h += selectedWeek === w ? 'border-blue-500 bg-blue-50' : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50';
+      h += '"><div><span class="font-semibold text-slate-900">'+weekLabels[w]+'</span><span class="ml-2 text-xs text-slate-500">('+count+' soru)</span></div>';
+      if (selectedWeek === w) h += '<svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+      h += '</button>';
+    });
+    h += '</div><button onclick="startTest()" class="w-full mt-6 flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-bold shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all">';
+    h += '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>Testi Başlat</button></div>';
+    h += '<div class="mt-6 bg-amber-50 border border-amber-200 rounded-xl p-4 flex gap-3"><svg class="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>';
+    h += '<div><h4 class="font-semibold text-amber-800 text-sm mb-1">İpucu</h4><p class="text-sm text-amber-700">Her sorunun cevabından sonra açıklamayı okumayı unutma. Yanlış cevapladığın soruların açıklaması önemli bilgiler içerir.</p></div></div></div>';
+  }
+  else if (state === 'active') {
+    var q = questions[currentIndex];
+    var progress = (currentIndex / questions.length) * 100;
+    var cr = Object.values(answers).filter(function(a){return a.correct;}).length;
+    var wr = Object.values(answers).filter(function(a){return !a.correct;}).length;
+
+    h += '<div class="max-w-3xl mx-auto"><div class="mb-6"><div class="flex items-center justify-between mb-2">';
+    h += '<span class="text-sm font-medium text-slate-600">Soru '+(currentIndex+1)+' / '+questions.length+'</span>';
+    h += '<span class="text-sm font-medium text-slate-600">'+Math.round(progress)+'% tamamlandı</span></div>';
+    h += '<div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full transition-all duration-300" style="width:'+progress+'%"></div></div></div>';
+
+    h += '<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden test-enter">';
+    h += '<div class="px-6 pt-4"><span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">'+weekLabels[q.week]+'</span></div>';
+    h += '<div class="p-6 pt-3"><h2 class="text-lg font-bold text-slate-900 mb-6 leading-relaxed">'+q.question+'</h2><div class="space-y-3">';
+
+    q.options.forEach(function(opt, idx) {
+      var bs = 'border-slate-200 hover:border-blue-300 hover:bg-blue-50';
+      if (selectedAnswer !== null) {
+        if (idx === q.correctAnswer) bs = 'border-emerald-500 bg-emerald-50';
+        else if (idx === selectedAnswer && idx !== q.correctAnswer) bs = 'border-red-500 bg-red-50';
+        else bs = 'border-slate-200 opacity-50';
+      }
+      h += '<button onclick="handleAnswer('+idx+')" '+(selectedAnswer!==null?'disabled':'')+' class="w-full flex items-center gap-3 p-4 border-2 rounded-xl text-left transition-all '+bs+'">';
+      var badgeStyle = 'bg-slate-100 text-slate-700';
+      if (selectedAnswer !== null) {
+        if (idx === q.correctAnswer) badgeStyle = 'bg-emerald-500 text-white';
+        else if (idx === selectedAnswer) badgeStyle = 'bg-red-500 text-white';
+        else badgeStyle = 'bg-slate-100 text-slate-500';
+      }
+      h += '<span class="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold '+badgeStyle+'">'+String.fromCharCode(65+idx)+'</span>';
+      h += '<span class="flex-1 font-medium text-slate-800">'+opt+'</span>';
+      if (selectedAnswer !== null && idx === q.correctAnswer) h += '<svg class="w-5 h-5 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+      if (selectedAnswer !== null && idx === selectedAnswer && idx !== q.correctAnswer) h += '<svg class="w-5 h-5 text-red-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+      h += '</button>';
+    });
+    h += '</div></div>';
+
+    if (showExplanation) {
+      var isCorrect = selectedAnswer === q.correctAnswer;
+      h += '<div class="px-6 pb-4"><div class="p-4 rounded-xl '+(isCorrect?'bg-emerald-50 border border-emerald-200':'bg-amber-50 border border-amber-200')+'">';
+      h += '<div class="flex items-center gap-2 mb-2">';
+      if (isCorrect) h += '<svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+      else h += '<svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>';
+      h += '<span class="font-bold text-sm '+(isCorrect?'text-emerald-800':'text-amber-800')+'">'+(isCorrect?'Doğru!':'Yanlış!')+'</span></div>';
+      h += '<p class="text-sm text-slate-700 leading-relaxed">'+q.explanation+'</p></div></div>';
+    }
+
+    h += '<div class="px-6 pb-6 flex items-center justify-between"><div class="flex gap-2">';
+    if (cr > 0) h += '<span class="text-xs flex items-center gap-1 text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'+cr+' Doğru</span>';
+    if (wr > 0) h += '<span class="text-xs flex items-center gap-1 text-red-600 bg-red-50 px-2 py-1 rounded-lg"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'+wr+' Yanlış</span>';
+    h += '</div>';
+    if (selectedAnswer !== null) {
+      h += '<button onclick="handleNext()" class="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-semibold shadow-md hover:shadow-lg hover:scale-105 transition-all">';
+      if (currentIndex < questions.length-1) { h += 'Sonraki Soru <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>'; }
+      else { h += 'Testi Bitir <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zm7 2v4l2-2 2 2V5H9z"/></svg>'; }
+      h += '</button>';
+    }
+    h += '</div></div>';
+  }
+  else if (state === 'finished') {
+    var cr2 = Object.values(answers).filter(function(a){return a.correct;}).length;
+    var total = Object.keys(answers).length;
+    var pct = total > 0 ? Math.round((cr2/total)*100) : 0;
+    var grade = getGrade(pct);
+
+    h += '<div class="max-w-2xl mx-auto"><div class="text-center mb-8">';
+    h += '<div class="w-20 h-20 '+grade.bg+' rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg"><svg class="w-10 h-10 '+grade.color+'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zm7 2v4l2-2 2 2V5H9z"/></svg></div>';
+    h += '<h1 class="text-3xl font-extrabold text-slate-900 mb-2">Test Tamamlandı!</h1><p class="text-lg font-bold '+grade.color+'">'+grade.label+'</p></div>';
+
+    h += '<div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm mb-6"><div class="flex items-center justify-center mb-6"><div class="relative w-32 h-32">';
+    h += '<svg class="w-full h-full -rotate-90" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#e2e8f0" stroke-width="8"/><circle cx="50" cy="50" r="45" fill="none" stroke="'+grade.stroke+'" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(pct*2.83)+' 283"/></svg>';
+    h += '<div class="absolute inset-0 flex flex-col items-center justify-center"><span class="text-2xl font-extrabold text-slate-900">'+pct+'%</span><span class="text-xs text-slate-500">'+cr2+'/'+total+'</span></div></div></div>';
+
+    h += '<div class="grid grid-cols-3 gap-4 mb-6">';
+    h += '<div class="text-center p-3 bg-emerald-50 rounded-xl"><svg class="w-6 h-6 text-emerald-600 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><div class="text-2xl font-bold text-emerald-700">'+cr2+'</div><div class="text-xs text-emerald-600">Doğru</div></div>';
+    h += '<div class="text-center p-3 bg-red-50 rounded-xl"><svg class="w-6 h-6 text-red-600 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><div class="text-2xl font-bold text-red-700">'+(total-cr2)+'</div><div class="text-xs text-red-600">Yanlış</div></div>';
+    h += '<div class="text-center p-3 bg-blue-50 rounded-xl"><svg class="w-6 h-6 text-blue-600 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg><div class="text-2xl font-bold text-blue-700">'+pct+'%</div><div class="text-xs text-blue-600">Başarı</div></div></div>';
+
+    h += '<h3 class="font-bold text-slate-900 mb-3">Soru Özeti</h3><div class="space-y-2 max-h-60 overflow-y-auto">';
+    questions.forEach(function(qs, idx) {
+      var ans = answers[qs.id];
+      if (!ans) return;
+      h += '<div class="flex items-start gap-3 p-3 rounded-lg '+(ans.correct?'bg-emerald-50':'bg-red-50')+'">';
+      if (ans.correct) h += '<svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+      else h += '<svg class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+      h += '<div class="flex-1 min-w-0"><p class="text-sm font-medium text-slate-800 truncate">'+(idx+1)+'. '+qs.question+'</p>';
+      if (!ans.correct) h += '<p class="text-xs text-red-600 mt-1">Doğru cevap: '+qs.options[qs.correctAnswer]+'</p>';
+      h += '</div></div>';
+    });
+    h += '</div></div><button onclick="resetTest()" class="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-bold shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all">';
+    h += '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>Yeni Test Başlat</button></div>';
+  }
+
+  app.innerHTML = h;
+}
+
+render();
+</script>
+</body>
+</html>

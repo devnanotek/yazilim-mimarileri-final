@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Çalışma Sayfası - Yazılım Mimarileri</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    .topic-enter { animation: slideDown 0.3s ease-out; }
+    @keyframes slideDown { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="index.html" class="flex items-center gap-2 group">
+          <div class="w-9 h-9 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/></svg>
+          </div>
+          <div class="hidden sm:block">
+            <h1 class="text-lg font-bold bg-gradient-to-r from-blue-700 to-indigo-700 bg-clip-text text-transparent leading-tight">Yazılım Mimarileri</h1>
+            <p class="text-[10px] text-slate-500 -mt-0.5">MAÜ - Bilgisayar Programcılığı</p>
+          </div>
+        </a>
+        <div class="flex items-center gap-1 sm:gap-2">
+          <a href="index.html" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            Ana Sayfa
+          </a>
+          <a href="calisma.html" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium bg-blue-50 text-blue-700 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253"/></svg>
+            Çalışma
+          </a>
+          <a href="soru-cevap.html" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Soru-Cevap
+          </a>
+          <a href="test.html" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Test
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="mb-8">
+      <h1 class="text-3xl font-extrabold text-slate-900 mb-2">Çalışma Sayfası</h1>
+      <p class="text-slate-600">Tüm haftaların konularını genişletip inceleyebilirsin</p>
+    </div>
+
+    <!-- Week Filter -->
+    <div class="flex flex-wrap gap-2 mb-6" id="weekFilter">
+      <button onclick="filterWeek(null)" class="px-4 py-2 rounded-lg text-sm font-medium bg-slate-900 text-white shadow-md filter-btn" data-week="all">Tümü</button>
+      <button onclick="filterWeek(1)" class="px-4 py-2 rounded-lg text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 filter-btn" data-week="1">1. Hafta</button>
+      <button onclick="filterWeek(2)" class="px-4 py-2 rounded-lg text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 filter-btn" data-week="2">2. Hafta</button>
+      <button onclick="filterWeek(3)" class="px-4 py-2 rounded-lg text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 filter-btn" data-week="3">3. Hafta</button>
+      <button onclick="filterWeek(4)" class="px-4 py-2 rounded-lg text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 filter-btn" data-week="4">4. Hafta</button>
+    </div>
+
+    <!-- Content injected by JS -->
+    <div class="space-y-4" id="content"></div>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white/50 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+        <p>Mardin Artuklu Üniversitesi - Bilgisayar Programcılığı Bölümü</p>
+        <p>Yazılım Mimarileri - Öğr.Gör. Merve BABAOĞLU</p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+// ==================== COURSE DATA ====================
+var week1 = [{"id":"yazilim-nedir","title":"Yazılım Nedir?","content":[{"subtitle":"Yazılım Tanımı","points":["Bileşenlerinin (Mantık, Veri, Belge, İnsan, Program), belirli bir üretim amacına yönelik olarak bir araya getirilmesi, yönetilebilmesi için kullanılabilecek ve üretilen, yöntem, araç, bilgi ve belgelerin tümünü içerir.","En yalın haliyle: 'Bir sistemin donanım bileşenleri dışında kalan her şey'"]},{"subtitle":"5 Temel Bileşen","points":["Mantık (Algoritma): Bilginin yapısını inceler, kesin sonuca ulaşmak için doğru/yanlış ayrımı yapar. Yazılımın en önemli bileşenidir.","Veri (Bilgi): İşlenmemiş bilgi/ham bilgi. Yazılımın temel amacı veriyi bilgiye dönüştürmektir.","Belge (Dokümanlar): Planlama, analiz, tasarım, gerçekleştirim bilgilerinin belgelenmesi.","İnsan: Yazılımı geliştirenler ve kullananlar (iki boyutlu). Günümüzde takım çalışması esastır.","Program (Kod): Yazılımın ana çıktısı bilgisayar programıdır. İşletime alındıktan sonra bakım sürekli gündeme gelir."]}]},{"id":"yazilim-donanim","title":"Yazılım-Donanım Karşılaştırması","content":[{"subtitle":"Temel Farklar","points":["Yazılım geliştirilir, donanım üretilir (fabrika ortamında seri üretim).","Donanım bileşenleri dışarıdan temin edilebilir; yazılım parçaları için bu çoğu zaman mümkün değildir (yeniden kullanılabilir yazılım %1-2).","Yazılım eskimez. Donanımın belli bir ömrü vardır. Yazılımın 'eskimesi' = yeni ihtiyaçları karşılayamaması/teknolojinin eskimesi.","Yazılım en az donanım kadar önemlidir. Örnek: Diyaliz makineleri 2000 yılı uyumsuzluğu, Japonya telefon yazılım hatası.","Yazılım kopyalama != Donanım kopyalama. Aynı yazılımı iki bilgisayara kopyalamak hataya çözüm olmaz (kritik sistemlerde eş yazılım gerekir)."]}]},{"id":"yazilim-hatalari","title":"Yazılım Hataları","content":[{"subtitle":"Hata Yayılma Özelliği","points":["Yazılım üretimindeki hatalar yayılma özelliği gösterir.","Hata düzeltme maliyetleri ilerleyen aşamalarda giderek artar:","  • Analiz aşaması: 1x","  • Tasarım aşaması: 5x","  • Kodlama aşaması: 10x","  • Test aşaması: 25x","  • Kabul testi: 50x","  • İşletim: 100x"]},{"subtitle":"Yazılım Sınanması","points":["Bir programı tüm ayrıntılarıyla test etmek teorik olarak mümkün ama pratikte değil.","Yazılım ancak sınırlı sayıda veri ile sınanabilir.","Hata dağılımı: Mantıksal Tasarım %20, İşlevsel Tasarım %15, Kodlama %30, Diğer %35"]}]},{"id":"yazilim-maliyet","title":"Yazılım Maliyetleri","content":[{"subtitle":"Maliyet Artışı","points":["Yazılım maliyetlerindeki artışlar giderek artmaktadır.","'Yazılımımızı alırsanız donanımı ücretsiz' deyişi doğrulanmaktadır.","Kurumsal kaynak planlama yazılımları yüz bin dolar, PC ise 1000 dolar altında.","Yazılımın kopyalanma maliyeti donanıma göre çok düşüktür."]}]},{"id":"yazilim-siniflandirma","title":"Yazılım Sınıflandırılması","content":[{"subtitle":"İşlevlerine Göre","points":["Hesaplama Mühendislik Çözümleme","Veri İşleme (Bankacılık)","Süreç Temelli (Gömülü Sistemler)","Kural Temelli (Robotik, Yapay Zeka)","CAD, Sinyal İşleme"]},{"subtitle":"Zamana Dayalı","points":["Toplu (Çevrim-Dışı / Batch)","Çevrim-İçi (Online)","Gerçek Zamanlı (Real-time)"]},{"subtitle":"Boyuta Göre (Satır Sayısı)","points":["Küçük (SS<2000): PC Oyunları, Öğrenci Projeleri, CAD","Orta (2000<SS<100.000): BDE Yazılımları, İşletim Sistemleri","Büyük (100.000<SS<1M): Komuta Kontrol Sistemleri","Çok Büyük (SS>1M): Hava Tahmini, Yıldız Savaşları"]}]},{"id":"yazilim-kalite","title":"Yazılım Kalitesi","content":[{"subtitle":"Kalite Tanımı","points":["Üretim süreci boyunca ara ürünlere ilişkin kalite standartlarının geliştirilmesi ve denetlenmesi.","Kalite sistemli proje vs sistemsiz proje: Masraf ve programcı-ay açısından büyük fark vardır.","Kalite etkinlikleri: Maliyetleri düşürür, yönetimi kolaylaştırır, belgeleme sorunlarını giderir."]},{"subtitle":"Kalite Özellikleri","points":["Yeniden Kullanılabilirlik, Ekonomiklik, Tamlık, Etkinlik, Bütünlük","Güvenirlik, Modülerlik, Belgeleme, Kullanılabilirlik, Temizlik","Değiştirilebilirlik, Geçerlik, Esneklik, Genellik, Sınanabilirlik","Taşınabilirlik, Bakılabilirlik, Anlaşılabilirlik, Birlikte Çalışabilirlik"]}]}];
+
+var week2 = [{"id":"yasam-dongusu","title":"Yazılım Yaşam Döngüsü","content":[{"subtitle":"Tanım","points":["Herhangi bir yazılımın üretim aşaması ve kullanım aşaması birlikte olmak üzere geçirdiği tüm aşamalar.","Tek yönlü ve doğrusal değildir, döngü içinde herhangi bir aşamaya geri dönmek mümkündür.","Yazılım işlevleri sürekli değiştiği ve genişlediği için aşamalar döngü biçiminde ele alınır."]},{"subtitle":"Temel Adımları (Çekirdek Süreçler)","points":["1. Planlama: Personel ve donanım gereksinimlerinin çıkarıldığı, fizibilite çalışması ve proje planının oluşturulduğu aşama.","2. Çözümleme (Analiz): Gereksinimlerin ayrıntılı çıkarıldığı aşama. UML diyagramları (Use Case, Activity, Class) çizilir.","3. Tasarım: Mantıksal tasarım (önerilen sistem) ve Fiziksel tasarım (bileşenler ve ayrıntılar).","4. Gerçekleştirim: Kodlama, test etme, kurulum.","5. Bakım: Hata giderme ve yeni eklentiler. Yazılımın tüm yaşamı boyunca sürer."]}]},{"id":"kodla-duzelt","title":"Kodla ve Düzelt (Code and Fix)","content":[{"subtitle":"Avantajları","points":["Tüm gereken yeterli olacak kadar gayrettir.","Tüm adımlardaki gayret direkt olarak ürüne katkı sağlar.","Müşteri ödeme yapmaktan mutlu olur.","Geliştiriciler tarafından kullanılacaksa avantajlıdır."]},{"subtitle":"Dezavantajları","points":["Kodlamaya başlamadan önce değişiklik tahmin edilmez, kod karmakarışık olur.","Sistem boyutu artıkça karmaşıklık yönetilemez.","Müşterinin sürece dahil edilmemesi kullanıcı ihtiyaçlarına uygun olmamasına yol açar.","Bireysel geliştiriciler için uygundur, takımlar için değil."]}]},{"id":"barok-modeli","title":"Barok Modeli","content":[{"subtitle":"Özellikleri","points":["Yaşam döngüsü temel adımlarının doğrusal geliştirildiği model.","70'li yılların ortalarından itibaren kullanılmaya başlanmıştır.","Belgelemeyi ayrı bir süreç olarak ele alır.","Aşamalar arası geri dönüşler tanımlı değildir.","Günümüzde kullanımı önerilmemektedir."]}]},{"id":"caglayan-modeli","title":"Çağlayan/Şelale Modeli (Waterfall)","content":[{"subtitle":"Aşamaları","points":["1. Gereksinim Tanımlama: Sistemin gereksinimlerinin belirlenmesi. Müşteri ne istiyor?","2. Sistem ve Yazılım Tasarımı: Gereksinimlere karşılık yapısal ve detay tasarım.","3. Gerçekleştirme ve Birim Test: Tasarımın kodlanması ve test edilmesi.","4. Birleştirme ve Sistem Testi: Beklenen işlevselliğin sınanması.","5. İşlem ve Bakım: Müşteriye teslim, değişen ihtiyaçlara göre güncelleme."]},{"subtitle":"Avantajları","points":["Müşteriler tarafından iyi bilinen, anlaşılabilir adımlar.","İterasyonlar bir sonraki ve bir önceki adımlarla gerçekleşir.","Değişiklik süreci yönetilebilir birimlere bölünmüştür.","Gereksinim adımı tamamlandıktan sonra sağlam temel oluşur.","Proje yöneticileri için iş dağılımı açısından kolaydır."]},{"subtitle":"Dezavantajları","points":["Test aşaması en sonda yapılır, hatalar önemli yeniden tasarım gerektirir.","Etkileşimli son kullanıcı uygulamaları için zordur.","Gereksinimler sıklıkla değişir, geriye dönmek maliyetlidir.","Bir faz tamamlanmadan diğerine geçilemez, riski arttırır.","Belgeler bitirme kriteri olarak görülür (aşırı belgeleme)."]}]},{"id":"v-modeli","title":"V Modeli (V-shaped)","content":[{"subtitle":"Yapısı","points":["Sol taraf: Üretim (Gereksinim, Mimari tasarım, Detaylı tasarım, Kodlama)","Sağ taraf: Sınama (Birim testi, Tümleştirme testi, Sistem testi, Kabul testi)","Sol = üretim, Sağ = doğrulama"]},{"subtitle":"Çıktıları","points":["Kullanıcı Modeli: Geliştirme sürecinin kullanıcı ile olan ilişkileri.","Mimari Model: Sistem tasarımı ve altsistem sınama işlemleri.","Gerçekleştirim Modeli: Modüllerin kodlanması ve sınanması."]},{"subtitle":"Avantajları","points":["Verification ve validation planları erken aşamalarda vurgulanır.","V&V sadece son üründe değil tüm teslim edilebilir ürünlerde uygulanır.","Proje yönetimi takibi kolaydır."]},{"subtitle":"Dezavantajları","points":["Aynı anda gerçekleştirilebilecek olaylara kolay imkan tanımaz.","Aşamalar arasında tekrarlamaları kullanmaz.","Risk çözümleme ile ilgili aktiviteler içermez."]}]},{"id":"prototipleme","title":"Prototipleme","content":[{"subtitle":"Tanım","points":["Gereksinim tanımlama fazında hızlıca yapılan kısmi gerçekleştirme.","Gereksinimler netleştikçe prototip düzeltilir.","Müşteri memnun olana kadar düzeltmelere devam edilir."]},{"subtitle":"Avantajları","points":["Kullanıcı sistem gereksinimlerini görebilir.","Karmaşa ve yanlış anlaşılmaları engeller.","Yeni ve beklenmeyen gereksinimleri netleştirir.","Risk kontrolü sağlanır."]},{"subtitle":"Dezavantajları","points":["Belgeleri olmayan hızlı ve kirli prototipler.","Prototip hedefleri net değilse 'kod hackleme' başlar.","Düzeltme aşaması atlanırsa düşük performans.","Müşteri prototipten son ürün gibi beklenti içine girer."]}]},{"id":"helezonik-model","title":"Helezonik/Spiral Model","content":[{"subtitle":"Aşamaları (Her Döngü)","points":["1. Planlama: Amaç belirleme, alternatifler, bir önceki adımın bütünleştirilmesi.","2. Risk Analizi: Risk seçeneklerinin araştırılması, çözümü.","3. Üretim: Ara ürünün üretilmesi (prototip, simülasyon).","4. Kullanıcı Değerlendirmesi: Kullanıcı tarafından sınama ve değerlendirme."]},{"subtitle":"Özellikleri","points":["Süreç spiral şeklinde gösterilir, her halka bir fazı gösterir.","Kesin fazlar yoktur, ihtiyaç neyse o gerçekleştirilir.","Risk analizi süreç boyunca açık olarak yapılır.","Yinelemeli, artımsal ve prototip yaklaşımı vardır."]},{"subtitle":"Avantajları","points":["Kullanıcılar sistemi erken görür.","Geliştirmeyi küçük parçalara böler, en riskli kısımlar önce yapılır.","Pek çok modeli içinde bulundurur.","Riske duyarlı yaklaşım potansiyel zorlukları engeller."]},{"subtitle":"Dezavantajları","points":["Küçük ve düşük riskli projeler için pahalıdır.","Komplekstir (karmaşık).","Spiral sonsuza gidebilir.","Çok fazla dokümantasyon gerektirir."]}]},{"id":"evrimsel-model","title":"Evrimsel Geliştirme Modeli","content":[{"subtitle":"Özellikleri","points":["İlk tam ölçekli modeldir.","Anahtar gereksinimler ile başlangıç sistemi geliştirilir.","Müşteri geribildirimi ile pek çok versiyonla yavaş yavaş geliştirilir.","Belirtim, geliştirme ve geçerleme aktiviteleri koşut zamanlı yürütülür.","Modelin başarısı ilk evrimin başarısına bağlıdır."]},{"subtitle":"İki Çeşit","points":["Keşifçi geliştirme (Exploratory): Müşteri ile çalışıp son sistemi teslim etmek.","Atılacak prototipleme (Throw-away): Sistem gereksinimlerini anlamak için."]}]},{"id":"artirimsal-model","title":"Artırımsal Geliştirme Modeli","content":[{"subtitle":"Özellikleri","points":["Çağlayan modeli ile evrimsel geliştirme arası bir model.","Her yazılım sürümü birbirini kapsayacak, giderek artan sayıda işlev içerecek şekilde geliştirilir.","Bir taraftan kullanım, diğer taraftan üretim yapılır.","Divide and Conquer (Böl ve Yönet) yaklaşımıdır."]},{"subtitle":"Avantajları","points":["Gereksinimler müşteriyle belirlenir, önemine göre artımlar planlanır.","Önce en önemli gereksinimleri karşılayan çekirdek sistem geliştirilir.","Erken artımlar prototip gibi davranır.","Projenin başarısız olma riskini azaltır."]},{"subtitle":"Dezavantajları","points":["Artımları tanımlamak için tüm sistemin tanımlanmasına ihtiyaç vardır.","Gereksinimleri doğru boyuttaki artımlara atamak zor olabilir.","Deneyimli personel gerektirir."]}]}];
+
+var week3 = [{"id":"birlesik-surec","title":"Birleşik Süreç (Unified Process - UP)","content":[{"subtitle":"Temel Özellikleri","points":["Nesneye dayalı yazılım geliştirmek için deneyimler sonucu oluşturulmuş tümleşik süreç.","Yinelemeli (iterative): Problem bir bütün olarak değil, parça parça ele alınır.","Arttırmalı ve evrimsel (incremental, evolutionary): Her iterasyonda özellikler artar.","Risk güdümlü (risk-driven): İlk iterasyonlarda en riskli kısımlar gerçeklenir."]},{"subtitle":"UP Fazları","points":["Başlangıç (Inception): Projenin kapsamını ve hedeflerini belirleme.","Ayrıntılama (Elaboration): Gereksinimleri anlama, mimari tasarım.","Yapılandırma (Construction): Sistemin gerçekleştirilmesi.","Geçiş (Transition): Sistemin kullanıcılara teslim edilmesi."]},{"subtitle":"UP Kullanım Önerileri","points":["2-6 haftalık sabit süreli iterasyonlar (ideal: 3-4 hafta).","Yüksek risk taşıyan kısımlar ilk iterasyonlarda gerçeklenmeli.","Temel oluşturan yapılar (çekirdek/iskelet) önce gerçeklenmeli.","Sürekli kullanıcılardan geri besleme alınmalı.","Her iterasyondan sonra ürün tam olarak sınanmalı.","Use case yöntemi ve UML kullanılmalı."]}]},{"id":"cevik-manifesto","title":"Çevik (Agile) Manifesto ve Prensipler","content":[{"subtitle":"Manifesto (2001)","points":["Bireyler ve aralarındaki etkileşim > kullanılan araç ve süreçler","Çalışan yazılım > detaylı belgeler","Müşteri ile işbirliği > sözleşmedeki kesin kurallar","Değişikliklere uyum sağlayabilmek > mevcut planı takip etmek"]},{"subtitle":"12 Prensip","points":["1. Müşteriyi değerli yazılımı erken ve sürekli sunarak memnun etmek.","2. Değişen gereksinimler hoş karşılanmalı (rekabetçi avantaj).","3. Çalışan yazılım 2 hafta-2 ay arası en kısa sürede sunulmalı.","4. Geliştiriciler ve iş insanları proje boyunca beraber çalışmalı.","5. Motivasyonu yüksek bireyler etrafında geliştirme, destek sağlama.","6. Yüz yüze iletişim bilgi paylaşımının en iyi yoludur.","7. İlerlemenin en iyi göstergesi çalışan yazılımdır.","8. Çevik süreçler sürdürülebilir geliştirme sağlar.","9. Teknik mükemmellik ve iyi tasarım çevikliği arttırır.","10. Basitlik önemlidir (yapılmaması gereken işleri önlemek).","11. En iyi mimari kendini organize eden takımlardan çıkar.","12. Düzenli aralıklarla takımlar daha etkili olmayı düşünür."]}]},{"id":"xp","title":"Uçdeğer Programlama (Extreme Programming - XP)","content":[{"subtitle":"4 Prensip","points":["Basitlik (Simplicity)","İletişim (Communication)","Geri bildirim (Feedback)","Cesaret (Courage)"]},{"subtitle":"12 Temel Pratik","points":["1. Planlama oyunu","2. Kısa aralıklı sürümler","3. Müşteri katılımı","4. Yeniden yapılandırma (refactoring)","5. Önce test (test first)","6. Ortak kod sahiplenme","7. Basit tasarım","8. Metafor","9. Eşli programlama (pair programming)","10. Kodlama standardı","11. Sürekli entegrasyon","12. Haftada 40 saat çalışma"]},{"subtitle":"Özellikleri","points":["Tüm gereksinimler senaryolar şeklinde oluşturulur, işlere bölünür.","Yazılımcılar çiftler halinde çalışır.","Müşteri geliştirici takımın devamlı bir parçasıdır.","Küçük ve orta ölçekli projelerde kullanılır.","Kullanıcı gereksinimleri belirsiz veya değişkense kullanışlıdır."]}]},{"id":"scrum","title":"Scrum","content":[{"subtitle":"Tanım","points":["Jeff Sutherland ve Ken Schwaber tarafından 1990'ların ortalarında geliştirildi.","Proje yönetimi ve planlamaya odaklı, mühendislik detayları içermeyen model.","Yazılımı küçük birimlere (sprint) bölerek yinelemeli geliştirir.","Karmaşık ortamlarda küçük ekipler (<20) için uygundur."]},{"subtitle":"Temel Kavramlar","points":["Sprint: 30 günden fazla sürmeyen iterasyonlar.","Product Backlog: Tüm gereksinimlerin öncelik sırasına göre listesi.","Sprint Backlog: Sprint için seçilen görevler listesi.","Daily Scrum: Günlük 15 dakikalık toplantılar.","Sprint Review: Sprint sonunda demo sunumu.","Sprint Retrospective: Gelişim için iyileştirme toplantısı."]},{"subtitle":"3 Rol","points":["Ürün Sahibi (Product Owner): Ürünün değerinden ve backlog'tan sorumlu. Tek kişidir.","Geliştirme Ekibi: Kendi kendini örgütleyen, çok disiplinli takım.","Scrum Master: Scrum kurallarını uygulayan, engelleri kaldıran lider."]},{"subtitle":"3 Prensip (Scrum Çerçevesi)","points":["Şeffaflık: Sürecin tümüyle geliştiriciye görünür olması.","Denetim: Sürecin ve programın sürekli denetim altında tutulması.","Uyum: Talebe uygun olup olmaması durumu, sapmaların giderilmesi."]}]},{"id":"dsdm","title":"Dinamik Sistem Geliştirme (DSDM)","content":[{"subtitle":"Özellikleri","points":["DSDM Konsorsiyumu tarafından önerilmiştir.","Pek çok yönden XP ve ASD'ye benzer.","Basit, genişletilebilir, düz ileri framework tabanlı.","Tüm proje türlerinde çözüm sağlayıcı değildir."]},{"subtitle":"7 Aşama","points":["1. Ön Proje","2. Fizibilite Çalışması","3. İş Çalışması","4. Fonksiyonel Model Yineleme","5. Tasarım & Yapı Yineleme","6. Uygulama","7. Proje Sonrası"]}]},{"id":"fdd","title":"Özellik Güdümlü Geliştirme (FDD)","content":[{"subtitle":"5 Ana Basamak","points":["1. Genel sistem modelinin geliştirilmesi","2. Özellik listesinin oluşturulması","3. Özellik güdümlü bir planlama yapılması","4. Özellik güdümlü tasarımın oluşturulması","5. Özellik güdümlü geliştirmenin yapılması"]},{"subtitle":"Özellikleri","points":["Jeff De Luca ve Peter Coad tarafından 1997'de geliştirildi.","Özellik tabanlı gerçekleştirimi esas alır.","Her basamak için çıkış şartları tanımlanır."]}]},{"id":"ieee-12207","title":"IEEE/EIA 12207 Yazılım Süreçleri","content":[{"subtitle":"Tanım","points":["Bilgi Teknolojileri-Yazılım Yaşam Döngüsü Süreçleri için Standard.","Bir yazılım sisteminin tüm yaşam döngüsünü kapsar (kavramdan emekliliğe).","Yazılım süreç modelleri için ortak bir çerçeve sağlar.","Projeye göre uydurulabilir."]},{"subtitle":"3 Süreç Kategorisi","points":["Birincil: Acquire, Supply, Develop, Operate, Maintain.","Destekleyici: Kalite güvencesi, konfigürasyon yönetimi, gözden geçirme, denetleme, geçerleme, doğrulama, problem çözme, belgelendirme.","Kurumsal: Organizasyonun süreçlerini ve personelini yönetme."]}]}];
+
+var week4 = [{"id":"planlama","title":"Proje Planlama","content":[{"subtitle":"Planlama Tanımı","points":["Yazılım geliştirme sürecinin ilk aşaması.","Projenin tüm resminin çıkarılması işlemi.","Proje planı tüm proje süresince güncellenecek ve gözden geçirilecek belgedir."]},{"subtitle":"Planlama Adımları","points":["1. Proje Kaynaklarının Belirlenmesi","2. Proje Maliyetlerinin Kestirilmesi","3. Proje Ekip Yapısının Oluşturulması","4. Ayrıntılı Proje Planının Yapılması","5. Projenin İzlenmesi"]}]},{"id":"proje-kaynaklari","title":"Proje Kaynakları","content":[{"subtitle":"İnsan Kaynakları","points":["Proje Yöneticisi, Yazılım Ekip Lideri, Web Tasarımcısı","Sistem Tasarımcısı, Programcı, Sistem Yöneticisi","Veri Tabanı Yöneticisi, Kalite Sağlama Yöneticisi","Donanım Ekip Lideri, Donanım Mühendisi, Ağ Uzmanı"]},{"subtitle":"Donanım Kaynakları","points":["Ana Bilgisayarlar, Sunucular (Web, E-posta, Veri Tabanı)","Kullanıcı Bilgisayarları (PC)","Yerel Alan Ağı (LAN) ve Geniş Alan Ağı (WAN) altyapısı","Geliştirme ortamı ile gerçek kullanım ortamı farklı olmalı, aynı konfigürasyonda olmalı."]},{"subtitle":"Yazılım Kaynakları (CASE Araçları)","points":["İş sistemleri planlama araçları","Proje yönetim araçları","Analiz ve tasarım araçları","Programlama araçları","Test araçları","Prototipleme ve simülasyon araçları","Bakım araçları","Destek araçları"]}]},{"id":"maliyet-kestirim","title":"Maliyet Kestirim Yöntemleri","content":[{"subtitle":"İşlev Noktaları Yöntemi","points":["Geliştirme erken aşamalarında (analiz) saptanan değer.","Sistemin oluşturulduğu ortamdan bağımsız.","3 Adım: Bilgi ortamının incelenmesi → Teknik karmaşıklık → İşlev noktası hesaplama","Bilgi ortamı: Kullanıcı girdileri, çıktıları, sorguları, dosyalar, dışsal ara yüzler.","Formül: İN = AİN × (0,65 + 0,01 × TKF)"]},{"subtitle":"COCOMO Modeli (1981 - Boehm)","points":["Mikro maliyet kestirim modeline örnektir.","3 model biçimi: Temel, Ara, Ayrıntı Modeli.","Formüller: İş Gücü K = a × S^b, Zaman T = c × K^d","S = bin türünden satır sayısı (KLOC)","Proje Sınıfları: Ayrık, Yarı Gömülü, Gömülü"]},{"subtitle":"COCOMO Temel Model Formülleri","points":["Ayrık: K=2.4×S^1.05, T=2.5×K^0.38","Yarı Gömülü: K=3.0×S^1.12, T=2.5×K^0.35","Gömülü: K=3.6×S^1.20, T=2.5×K^0.32"]},{"subtitle":"COCOMO Ara Model - 15 Maliyet Etmeni","points":["Ürün: RELY (güvenirlik), DATA (VT büyüklüğü), CPLX (karmaşıklık)","Bilgisayar: TIME (zaman kısıtı), STOR (bellek), VIRT (platform), TURN (geri dönüş)","Personel: ACAP (analist), AEXP (uygulama deneyimi), PCAP (programcı), VEXP (platform), LEXP (dil deneyimi)","Proje: MODP (modern teknikler), TOOL (araçlar), SCED (zaman kısıtı)"]}]},{"id":"sistem-cozumleme","title":"Sistem Çözümleme","content":[{"subtitle":"Tanım","points":["Üretim sürecinin başlangıcıdır.","Mevcut sistemin nasıl çalıştığını araştırır.","Temel hedef: Gereksinimlerinin saptanması.","Yöntemler: Veri modelleme ve süreç modelleme olmak üzere ikiye ayrılır."]}]},{"id":"gereksinim","title":"Gereksinim Çözümleme","content":[{"subtitle":"Gereksinim Nedir?","points":["Sistemin amaçlarını yerine getirme yeteneği olan özellik veya belirtim.","Nasıl yerine getirileceği ile ilgili değil, ne olduğu ile ilgilidir.","Kullanıcı ve tasarımcı olmak üzere iki amaca yönelik tanımlanmalı."]},{"subtitle":"Gereksinim Çeşitleri","points":["İşlevsel Gereksinim: Sistem ile çevresi arasındaki iletişimi belirler.","İşlevsel Olmayan Gereksinim (Sistem Kısıtları): Kullanıcı sorunundan bağımsız sorunlar."]},{"subtitle":"9 Gereksinim Türü","points":["1. Fiziksel Çevre, 2. Ara yüzler, 3. Kullanıcı ve İnsan etmeni","4. İşlevsellik, 5. Belgeleme, 6. Veri","7. Kaynaklar, 8. Güvenlik, 9. Kalite Güvencesi"]},{"subtitle":"Doğrulama Süreci (7 Soru)","points":["1. Gereksinimler doğru oluşturulmuş mu? 2. Tutarlı mı?","3. Tam mı? 4. Gerçekçi mi?","5. Her gereksinim kullanıcı tarafından istenen bir şey mi?","6. Doğrulanabilir mi? 7. İzlenebilir mi?"]}]},{"id":"veri-toplama","title":"Gereksinim Veri Toplama","content":[{"subtitle":"1. Sorma Yöntemi","points":["Karşılıklı Görüşme: Açık uçlu ve kapalı uçlu sorular. Yapısal biçimde sorulmalı (Piramit, Koni, Elmas tarzı).","Anket: Kullanıcı sayısı fazla ise, yazılı test biçiminde."]},{"subtitle":"2. Psikolojik Türetme Teknikleri","points":["Belirsizliğin fazla olduğu zayıf yapılı ortamlarda kullanılır.","Görüşme ve ankete dayalıdır.","'Üçleme' tekniği kullanılır.","Algılama haritaları ve neden-etki çizgeleri."]},{"subtitle":"3. İstatistiksel Teknikler","points":["Veri yoğun ve hacmi yüksek ortamlarda kullanılır.","Örnekleme Yöntemi: Topluluktan temsil edici örnek alma.","PIRA Modeli."]}]},{"id":"veri-modelleme","title":"Veri Modelleme","content":[{"subtitle":"Nesne-İlişki Şemaları (ER)","points":["Veri yapısını en soyut düzeyde tanımlar.","Ana veri nesneleri ve aralarındaki ilişkileri belirtir.","CASE araçları otomatik olarak VT tablo yapılarına dönüştürür.","3 Temel özellik: Varlık adı, özellikleri, diğer varlıklara referansı (anahtar)."]},{"subtitle":"Veri Sözlüğü","points":["Nesne özelliklerinin ayrıntılı tanımları.","Veri Adı, Eş-adı, Nerede/nasıl kullanıldığı, İçerik tanımı.","Karmaşık veri nesnelerinin tanımlanması."]}]},{"id":"veri-akis-diyagrami","title":"Veri Akış Diyagramı (VAD/DFD)","content":[{"subtitle":"Tanım","points":["Yapısal sistem geliştirme metodolojilerinde kullanılan tek veri modelleme yöntemi.","'Yukarıdan Aşağıya' yaklaşımla oluşturulur.","4 temel sembol: Süreç (çember), Veri Kaynağı (dikdörtgen), Veri Deposu (açık dikdörtgen), Veri Akışı (ok)."]},{"subtitle":"3 Türü","points":["Kapsam Diyagramı (Context): Sistemin dışsal ilişkileri, tek çember.","Genel Bakış Diyagramı (Level 0): Ana işlevler, veri kaynakları, depolar.","Ayrıntı Diyagramı: Genel bakışın ayrıştırılmış hali."]},{"subtitle":"Neyi Gösterir / Göstermez","points":["Gösterir: Durağan yapı, süreçler ve veri akışı, dış birimler, veri depoları.","Göstermez: Zamana ilişkin durum, karar ilişkisi, süreçler/akışlar/depolar için ayrıntı."]}]}];
+
+var weekSummaries = [
+  {week:1, title:"Yazılım Mühendisliğine Giriş", color:"from-blue-500 to-cyan-400", bgColor:"bg-blue-50", borderColor:"border-blue-200"},
+  {week:2, title:"Yaşam Döngüsü ve Süreç Modelleri", color:"from-purple-500 to-pink-400", bgColor:"bg-purple-50", borderColor:"border-purple-200"},
+  {week:3, title:"Birleşik Süreç ve Çevik Modeller", color:"from-emerald-500 to-teal-400", bgColor:"bg-emerald-50", borderColor:"border-emerald-200"},
+  {week:4, title:"Planlama ve Sistem Çözümleme", color:"from-orange-500 to-amber-400", bgColor:"bg-orange-50", borderColor:"border-orange-200"}
+];
+
+var allWeeks = [{week:1, data:week1},{week:2, data:week2},{week:3, data:week3},{week:4, data:week4}];
+var activeFilter = null;
+var expandedWeek = null;
+var expandedTopic = null;
+
+function iconSvg(name) {
+  var icons = {
+    'code': '<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>',
+    'layers': '<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14v6m-3-3h6M6 10h2a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v2a2 2 0 002 2zm10 0h2a2 2 0 002-2V6a2 2 0 00-2-2h-2a2 2 0 00-2 2v2a2 2 0 002 2z"/></svg>',
+    'zap': '<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>',
+    'clipboard': '<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>'
+  };
+  return icons[name] || icons['code'];
+}
+
+var weekIcons = ['code','layers','zap','clipboard'];
+
+function filterWeek(w) {
+  activeFilter = w;
+  expandedWeek = null;
+  expandedTopic = null;
+  var btns = document.querySelectorAll('.filter-btn');
+  btns.forEach(function(b) {
+    if ((w === null && b.dataset.week === 'all') || (w !== null && b.dataset.week == w)) {
+      if (w === null) b.className = 'px-4 py-2 rounded-lg text-sm font-medium bg-slate-900 text-white shadow-md filter-btn';
+      else b.className = 'px-4 py-2 rounded-lg text-sm font-medium bg-blue-600 text-white shadow-md filter-btn';
+    } else {
+      b.className = 'px-4 py-2 rounded-lg text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 filter-btn';
+    }
+  });
+  render();
+}
+
+function toggleWeek(w) {
+  expandedWeek = expandedWeek === w ? null : w;
+  render();
+}
+
+function toggleTopic(id) {
+  expandedTopic = expandedTopic === id ? null : id;
+  render();
+}
+
+function render() {
+  var filtered = activeFilter ? allWeeks.filter(function(w) {return w.week === activeFilter;}) : allWeeks;
+  var html = '';
+  filtered.forEach(function(item) {
+    var week = item.week, data = item.data;
+    var summary = weekSummaries[week-1];
+    var isExp = expandedWeek === week;
+    var chevron = isExp ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>' : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>';
+    html += '<div class="rounded-2xl border ' + summary.borderColor + ' overflow-hidden transition-all duration-300">';
+    html += '<button onclick="toggleWeek('+week+')" class="w-full flex items-center gap-4 p-5 ' + summary.bgColor + ' hover:brightness-95 transition-all text-left">';
+    html += '<div class="w-12 h-12 bg-gradient-to-br ' + summary.color + ' rounded-xl flex items-center justify-center shadow-md flex-shrink-0">' + iconSvg(weekIcons[week-1]) + '</div>';
+    html += '<div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="text-xs font-bold text-slate-500 uppercase tracking-wider">' + week + '. Hafta</span><span class="text-xs px-2 py-0.5 bg-white/80 rounded-full text-slate-600">' + data.length + ' konu</span></div>';
+    html += '<h2 class="text-lg font-bold text-slate-900 truncate">' + summary.title + '</h2></div>';
+    html += '<svg class="w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">' + chevron + '</svg>';
+    html += '</button>';
+
+    if (isExp) {
+      html += '<div class="p-4 space-y-3 bg-white topic-enter">';
+      data.forEach(function(topic) {
+        var isTopicExp = expandedTopic === (week + '-' + topic.id);
+        var tChevron = isTopicExp ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>' : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>';
+        html += '<div class="border border-slate-200 rounded-xl overflow-hidden">';
+        html += '<button onclick="toggleTopic(\'' + week + '-' + topic.id + '\')" class="w-full flex items-center gap-3 p-4 hover:bg-slate-50 transition-colors text-left">';
+        html += '<div class="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center flex-shrink-0"><svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253"/></svg></div>';
+        html += '<span class="font-semibold text-slate-800 flex-1">' + topic.title + '</span>';
+        html += '<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">' + tChevron + '</svg>';
+        html += '</button>';
+        if (isTopicExp) {
+          html += '<div class="px-4 pb-4 space-y-3 topic-enter">';
+          topic.content.forEach(function(section) {
+            html += '<div class="bg-slate-50 rounded-lg p-4"><h4 class="font-semibold text-slate-800 mb-2 text-sm">' + section.subtitle + '</h4><ul class="space-y-1.5">';
+            section.points.forEach(function(point) {
+              html += '<li class="text-sm text-slate-600 flex gap-2"><span class="text-blue-500 mt-1 flex-shrink-0">•</span><span>' + point + '</span></li>';
+            });
+            html += '</ul></div>';
+          });
+          html += '</div>';
+        }
+        html += '</div>';
+      });
+      html += '</div>';
+    }
+    html += '</div>';
+  });
+  document.getElementById('content').innerHTML = html;
+}
+
+render();
+</script>
+</body>
+</html>
